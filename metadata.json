@@ -1,0 +1,6 @@
+{
+  "name": "Kollabora Dev",
+  "description": "PT Kollabora Karya Nusantara — Sistem Klinik RME Multi-Poli, Role Management Lengkap, Multi-Gudang FEFO, Kasir Anti Bocor, dan Aplikasi Accounting Terintegrasi (ISAK 35 & PSAK).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

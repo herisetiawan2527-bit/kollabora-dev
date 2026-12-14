@@ -1,0 +1,219 @@
+import {
+  Activity,
+  ArrowRight,
+  Building2,
+  Calculator,
+  ClipboardCheck,
+  FileCheck2,
+  Lock,
+  MessageCircle,
+  PackageCheck,
+  ShieldAlert,
+  Stethoscope,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
+import {
+  CORE_ADVANTAGES,
+  SUPPORTED_POLIS,
+  USER_ROLES,
+  WHATSAPP_URL,
+} from '../data/kollaboraData';
+
+const ADVANTAGE_ICONS = [
+  FileCheck2,
+  Stethoscope,
+  Users,
+  PackageCheck,
+  ShieldAlert,
+  TrendingUp,
+  Calculator,
+  Building2,
+  ClipboardCheck,
+  Lock,
+];
+
+export default function ComparisonSection() {
+  return (
+    <section className="py-16 lg:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]" id="pendekatan">
+      <div className="max-w-[1180px] mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div className="max-w-[740px]">
+            <span className="inline-block text-xs font-bold tracking-wide text-[#2563EB] mb-2.5">
+              Keunggulan Utama Aplikasi Klinik &amp; Accounting
+            </span>
+            <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold text-[#0A1628] leading-[1.2] mb-3.5">
+              Satu sistem RME multi-poli terpadu hingga akuntansi dan aset otomatis
+            </h2>
+            <p className="text-[1rem] text-[#334155] leading-[1.7]">
+              Dirancang menyeluruh untuk operasional klinik modern: mulai dari Rekam Medis Elektronik (RME) lintas poli, manajemen hak akses seluruh peran, multi-gudang dengan deteksi obat expired otomatis, kasir anti bocor, hingga accounting real-time.
+            </p>
+          </div>
+
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] hover:from-[#1D4ED8] hover:to-[#1E40AF] text-white font-display font-bold text-[0.9rem] px-5 py-3 rounded-xl shadow-[0_6px_18px_-4px_rgba(37,99,235,0.4)] transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 self-start lg:self-auto"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Contact Us
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+
+        {/* 3 Flagship Spotlight Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-stretch">
+          {/* Spotlight 1: Sudah RME & Multi-Poli */}
+          <div className="rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-[#0A1628] via-[#0F2140] to-[#162E57] text-white border border-[#1E293B] shadow-[0_18px_40px_-14px_rgba(10,22,40,0.35)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="w-10 h-10 rounded-xl bg-[#2563EB]/30 border border-[#3B82F6]/40 text-[#A3E635] inline-flex items-center justify-center">
+                  <Activity className="w-5 h-5" />
+                </span>
+                <span className="font-display text-[0.72rem] font-extrabold text-[#A3E635] tracking-wide uppercase">
+                  Sudah RME · SatuSehat
+                </span>
+              </div>
+              <h3 className="text-[1.25rem] font-extrabold text-white mb-2 leading-snug">
+                RME Lengkap untuk Banyak Poli
+              </h3>
+              <p className="text-[0.86rem] text-[#CBD5E1] leading-relaxed mb-5">
+                Mendukung pencatatan Rekam Medis Elektronik terpusat untuk berbagai jenis layanan dan poliklinik dalam satu sistem:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-[0.77rem] font-semibold">
+              {SUPPORTED_POLIS.map((poli) => (
+                <div
+                  key={poli}
+                  className="px-2.5 py-2 rounded-lg bg-white/8 border border-white/12 text-[#F1F5F9] truncate"
+                >
+                  {poli}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Spotlight 2: User & Role Management */}
+          <div className="rounded-2xl p-6 sm:p-7 bg-gradient-to-br from-[#EFF6FF] via-[#F5F9FF] to-[#DBEAFE]/70 border border-[#93C5FD] shadow-[0_12px_30px_-10px_rgba(37,99,235,0.16)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="w-10 h-10 rounded-xl bg-[#2563EB] text-white inline-flex items-center justify-center shadow-xs">
+                  <Users className="w-5 h-5" />
+                </span>
+                <span className="font-display text-[0.72rem] font-extrabold text-[#1D4ED8] tracking-wide uppercase">
+                  Role Management Fleksibel
+                </span>
+              </div>
+              <h3 className="text-[1.25rem] font-extrabold text-[#0A1628] mb-2 leading-snug">
+                Semua Peran User Bisa Diatur
+              </h3>
+              <p className="text-[0.86rem] text-[#334155] leading-relaxed mb-5">
+                Hak akses menu, tindakan, stok, hingga laporan keuangan dikontrol sesuai jabatan organisasi hingga level server:
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 text-[0.75rem] font-semibold">
+              {USER_ROLES.map((role) => (
+                <span
+                  key={role}
+                  className="px-2.5 py-1.5 rounded-lg bg-white border border-[#BFDBFE] text-[#0A1628]"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Spotlight 3: Anti Bocor, Multi-Gudang & Accounting Real-Time */}
+          <div className="rounded-2xl p-6 sm:p-7 bg-white border border-[#E2E8F0] shadow-[0_12px_30px_-10px_rgba(10,22,40,0.08)] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#A3E635] to-[#84CC16] text-[#0A1628] inline-flex items-center justify-center">
+                  <Calculator className="w-5 h-5" />
+                </span>
+                <span className="font-display text-[0.72rem] font-extrabold text-[#15803D] tracking-wide uppercase">
+                  Anti Bocor &amp; Real-Time
+                </span>
+              </div>
+              <h3 className="text-[1.25rem] font-extrabold text-[#0A1628] mb-2 leading-snug">
+                Operasional, Gudang &amp; Accounting Menyatu
+              </h3>
+              <p className="text-[0.86rem] text-[#475569] leading-relaxed mb-5">
+                Kontrol penuh atas pergerakan obat, kasir harian, jasa medis, dan pembukuan tanpa pekerjaan rekap ganda:
+              </p>
+            </div>
+
+            <ul className="space-y-2 text-[0.81rem] font-semibold text-[#1E293B]">
+              {[
+                'Multi-Gudang & deteksi expired otomatis',
+                'Stock opname persediaan tanpa tutup layanan',
+                'Kasir anti bocor & tutup shift uang fisik',
+                'Keuangan & jasa medis dokter real-time',
+                'Aset tercatat baik & penyusutan otomatis',
+                'Laporan fleksibel standar ISAK 35 & PSAK',
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0A1628]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* 10 Core Advantages Grid */}
+        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-[0_10px_30px_-12px_rgba(10,22,40,0.06)]">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E2E8F0]">
+            <div>
+              <span className="block text-xs font-bold tracking-wide text-[#2563EB] mb-1">
+                Ringkasan Kapabilitas Lengkap
+              </span>
+              <h3 className="text-[1.3rem] sm:text-[1.45rem] font-extrabold text-[#0A1628]">
+                10 Keunggulan Utama untuk Pengelolaan Klinik &amp; Keuangan
+              </h3>
+            </div>
+            <span className="text-[0.82rem] font-semibold text-[#475569]">
+              Terintegrasi penuh dalam satu platform
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {CORE_ADVANTAGES.map((item, idx) => {
+              const Icon = ADVANTAGE_ICONS[idx % ADVANTAGE_ICONS.length];
+              return (
+                <div
+                  key={item.num}
+                  className="rounded-xl p-4 bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB]/60 hover:bg-white transition-all duration-150 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] border border-[#BFDBFE] text-[#2563EB] inline-flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <span className="font-display text-[0.72rem] font-extrabold text-[#2563EB] tabular-nums">
+                        {item.num}
+                      </span>
+                    </div>
+                    <div className="text-[0.7rem] font-bold text-[#15803D] mb-1">
+                      {item.highlight}
+                    </div>
+                    <strong className="block font-display text-[0.9rem] font-extrabold text-[#0A1628] leading-snug mb-1.5">
+                      {item.title}
+                    </strong>
+                    <p className="text-[0.78rem] text-[#475569] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
