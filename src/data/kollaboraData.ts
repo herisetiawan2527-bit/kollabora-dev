@@ -23,11 +23,13 @@ export interface CapabilityItem {
   description: string;
 }
 
-export interface CoreAdvantageItem {
-  num: string;
+export interface ComplementarySpotlightItem {
+  id: string;
+  theme: 'white' | 'blue' | 'dark';
+  kicker: string;
   title: string;
-  highlight: string;
   description: string;
+  items: string[];
 }
 
 export interface SprintItem {
@@ -113,76 +115,54 @@ export const USER_ROLES = [
   'Manajemen',
 ];
 
-export const CORE_ADVANTAGES: CoreAdvantageItem[] = [
+export const COMPLEMENTARY_SPOTLIGHTS: ComplementarySpotlightItem[] = [
   {
-    num: '01',
-    title: 'Sudah RME (Rekam Medis Elektronik)',
-    highlight: 'Terstandar SatuSehat',
+    id: 'front-support',
+    theme: 'white',
+    kicker: 'Pelayanan Depan & Penunjang',
+    title: 'Pendaftaran *Online*, Antrian TV & Penyatuan RM',
     description:
-      'Pencatatan riwayat medis, tanda vital desimal, diagnosa ICD-10, tindakan, dan resep berlangsung digital seutuhnya serta tersinkron ke SatuSehat.',
+      'Mempercepat alur kedatangan pasien hingga pemeriksaan penunjang tanpa ketik ulang maupun risiko rekam medis ganda:',
+    items: [
+      'Pendaftaran *online* via *browser* HP tanpa instal aplikasi tambahan',
+      'Layar monitor TV antrian per poli (mulai nomor 1 setiap hari)',
+      'Koneksi langsung 1 alat laboratorium darah elektronik ke RME',
+      'Cetak kartu kontrol pasien & etiket *barcode* apotek',
+      'Deteksi & penyatuan RM ganda (termasuk pasien tanpa KTP/NIK)',
+      'Pelacakan status kunjungan 5 tahap (Daftar hingga selesai Kasir)',
+    ],
   },
   {
-    num: '02',
-    title: 'Multi-Poli Tanpa Batas',
-    highlight: 'Semua Layanan Klinik',
+    id: 'finance-ops-extra',
+    theme: 'blue',
+    kicker: 'Kontrol Kas, SDM & Persediaan',
+    title: 'Piutang Penjamin, Penggajian & Analisis ABC Obat',
     description:
-      'Mendukung Poli Umum, Poli Gigi, Poli Spesialis, Psikologi, Poli Gizi, hingga Laboratorium dengan antrian TV masing-masing poli.',
+      'Melengkapi pembukuan klinik dengan kendali penagihan mitra, kewajiban pajak SDM, hingga efisiensi stok farmasi:',
+    items: [
+      'Piutang per penjamin/asuransi & laporan umur piutang (*aging*)',
+      'Penggajian karyawan, hitung PPh 21, iuran BPJS, & slip gaji',
+      'Setoran kasir ke bank & rekonsiliasi mutasi rekening bank',
+      'Analisis ABC stok untuk memantau obat terlaris & kurang laris',
+      'Pemakaian BHP per tindakan otomatis memotong stok gudang',
+      'Penelusuran angka laporan hingga transaksi asal (*drill-down*)',
+    ],
   },
   {
-    num: '03',
-    title: '*User* & *Role Management Granular*',
-    highlight: '11+ Peran Terkontrol',
+    id: 'infra-sla',
+    theme: 'dark',
+    kicker: 'Infrastruktur, Keamanan & *Maintenance*',
+    title: '*Server* Fleksibel, Keamanan & *SLA* Terjamin',
     description:
-      'Hak akses dapat diatur spesifik untuk Administrasi, Kasir, Nakes, Dokter, Dokter Spesialis, Perawat, Apoteker, Gudang, Akuntan, *Finance*, hingga Manajemen.',
-  },
-  {
-    num: '04',
-    title: 'Multi-Gudang & Deteksi *Expired* Otomatis',
-    highlight: 'FEFO & Blokir Kedaluwarsa',
-    description:
-      'Mengelola Gudang Utama dan Gudang Apotek secara terpisah, mengeluarkan *batch* kedaluwarsa terdekat otomatis, serta memblokir obat *expired*.',
-  },
-  {
-    num: '05',
-    title: 'Kasir Anti Bocor',
-    highlight: 'Audit *Shift* & Uang Fisik',
-    description:
-      'Mendukung *split payment* (tunai, QRIS, EDC, transfer, klaim penjamin) dilengkapi tutup *shift* wajib hitung uang fisik dan kunci selisih.',
-  },
-  {
-    num: '06',
-    title: 'Keuangan & Jasa Medis *Real-Time*',
-    highlight: 'Langsung Tercatat Saat Transaksi',
-    description:
-      'Arus kas, omzet per poli, piutang penjamin, hingga pembagian jasa medis dokter dan dokter spesialis langsung terhitung otomatis seketika.',
-  },
-  {
-    num: '07',
-    title: 'Aplikasi *Accounting* Terintegrasi',
-    highlight: 'Standar ISAK 35 & PSAK',
-    description:
-      'Setiap transaksi klinis, farmasi, dan kasir otomatis membentuk jurnal buku besar seimbang hingga laporan keuangan ISAK 35 maupun PSAK umum.',
-  },
-  {
-    num: '08',
-    title: 'Aset Tercatat & Penyusutan Otomatis',
-    highlight: 'Manajemen Aset Tetap',
-    description:
-      'Daftar alat medis, bangunan, dan inventaris tercatat rapi lengkap dengan perhitungan penyusutan bulanan otomatis masuk ke laporan keuangan.',
-  },
-  {
-    num: '09',
-    title: '*Stock Opname* Tanpa Tutup Layanan',
-    highlight: 'Paralel & Berita Acara',
-    description:
-      'Pemeriksaan stok fisik per nomor *batch* dapat dilakukan tanpa menghentikan operasional klinik dan langsung menerbitkan berita acara selisih.',
-  },
-  {
-    num: '10',
-    title: 'Keamanan Data & *Server* Fleksibel',
-    highlight: '*Server* Klien / *Cloud* Kami',
-    description:
-      'Validasi akses hingga level *server* dengan *audit log* lengkap; bebas dipasang di *server* klien sendiri maupun layanan *server cloud* dari kami serta *backup* harian teruji.',
+      'Siap berjalan di *server* pilihan Anda dengan kepemilikan data penuh, proteksi berlapis, dan pendampingan berkelanjutan:',
+    items: [
+      'Instalasi di *server* klien (tetap aktif *offline*) atau *server cloud* kami',
+      'Satu akun *single sign-on* (SSO) & *audit log* riwayat aktivitas',
+      '100% kepemilikan *database* oleh klien dengan perjanjian NDA',
+      '*Backup* harian otomatis & uji *restore* terjadwal setiap bulan',
+      'Migrasi data awal pasien, stok *batch*, & saldo awal neraca',
+      'Garansi penuh 3 bulan & SLA respon kendala mendesak 1 jam',
+    ],
   },
 ];
 

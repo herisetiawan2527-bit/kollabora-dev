@@ -1,38 +1,23 @@
 import {
   Activity,
   ArrowRight,
-  Building2,
   Calculator,
-  ClipboardCheck,
-  FileCheck2,
-  Lock,
+  Check,
   MessageCircle,
-  PackageCheck,
-  ShieldAlert,
-  Stethoscope,
+  MonitorCheck,
+  ShieldCheck,
   TrendingUp,
   Users,
 } from 'lucide-react';
 import {
-  CORE_ADVANTAGES,
+  COMPLEMENTARY_SPOTLIGHTS,
   SUPPORTED_POLIS,
   USER_ROLES,
   WHATSAPP_URL,
 } from '../data/kollaboraData';
 import FormattedText from './FormattedText';
 
-const ADVANTAGE_ICONS = [
-  FileCheck2,
-  Stethoscope,
-  Users,
-  PackageCheck,
-  ShieldAlert,
-  TrendingUp,
-  Calculator,
-  Building2,
-  ClipboardCheck,
-  Lock,
-];
+const COMPLEMENTARY_ICONS = [MonitorCheck, TrendingUp, ShieldCheck];
 
 export default function ComparisonSection() {
   return (
@@ -169,53 +154,106 @@ export default function ComparisonSection() {
           </div>
         </div>
 
-        {/* 10 Core Advantages Grid */}
-        <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-[0_10px_30px_-12px_rgba(10,22,40,0.06)]">
-          <div className="flex flex-wrap items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E2E8F0]">
-            <div>
-              <span className="block text-xs font-bold tracking-wide text-[#2563EB] mb-1">
-                Ringkasan Kapabilitas Lengkap
-              </span>
-              <h3 className="text-[1.3rem] sm:text-[1.45rem] font-extrabold text-[#0A1628]">
-                10 Keunggulan Utama untuk Pengelolaan Klinik &amp; Keuangan
-              </h3>
-            </div>
-            <span className="text-[0.82rem] font-semibold text-[#475569]">
-              Terintegrasi penuh dalam satu platform
+        {/* Complementary Spotlight Cards (3-Card Row Matching Upper Format) */}
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 pt-2">
+          <div>
+            <span className="block text-xs font-bold tracking-wide text-[#2563EB] mb-1">
+              Kelengkapan Ekosistem Tambahan
             </span>
+            <h3 className="text-[1.3rem] sm:text-[1.45rem] font-extrabold text-[#0A1628]">
+              Pelayanan Pasien, Kontrol Piutang &amp; Infrastruktur <em className="italic">Server</em>
+            </h3>
           </div>
+          <span className="text-[0.82rem] font-semibold text-[#475569]">
+            Melengkapi alur klinis dan akuntansi dalam satu platform
+          </span>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {CORE_ADVANTAGES.map((item, idx) => {
-              const Icon = ADVANTAGE_ICONS[idx % ADVANTAGE_ICONS.length];
-              return (
-                <div
-                  key={item.num}
-                  className="rounded-xl p-4 bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#2563EB]/60 hover:bg-white transition-all duration-150 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#EFF6FF] to-[#DBEAFE] border border-[#BFDBFE] text-[#2563EB] inline-flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <span className="font-display text-[0.72rem] font-extrabold text-[#2563EB] tabular-nums">
-                        {item.num}
-                      </span>
-                    </div>
-                    <div className="text-[0.7rem] font-bold text-[#15803D] mb-1">
-                      <FormattedText text={item.highlight} />
-                    </div>
-                    <strong className="block font-display text-[0.9rem] font-extrabold text-[#0A1628] leading-snug mb-1.5">
-                      <FormattedText text={item.title} />
-                    </strong>
-                    <p className="text-[0.78rem] text-[#475569] leading-relaxed">
-                      <FormattedText text={item.description} />
-                    </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          {COMPLEMENTARY_SPOTLIGHTS.map((card, idx) => {
+            const Icon = COMPLEMENTARY_ICONS[idx % COMPLEMENTARY_ICONS.length];
+            const isDark = card.theme === 'dark';
+            const isBlue = card.theme === 'blue';
+
+            return (
+              <div
+                key={card.id}
+                className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
+                  isDark
+                    ? 'bg-gradient-to-br from-[#0A1628] via-[#0F2140] to-[#162E57] text-white border border-[#1E293B] shadow-[0_18px_40px_-14px_rgba(10,22,40,0.35)]'
+                    : isBlue
+                    ? 'bg-gradient-to-br from-[#EFF6FF] via-[#F5F9FF] to-[#DBEAFE]/70 border border-[#93C5FD] shadow-[0_12px_30px_-10px_rgba(37,99,235,0.16)]'
+                    : 'bg-white border border-[#E2E8F0] shadow-[0_12px_30px_-10px_rgba(10,22,40,0.08)]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`w-10 h-10 rounded-xl inline-flex items-center justify-center ${
+                        isDark
+                          ? 'bg-[#2563EB]/30 border border-[#3B82F6]/40 text-[#A3E635]'
+                          : isBlue
+                          ? 'bg-[#2563EB] text-white shadow-xs'
+                          : 'bg-gradient-to-br from-[#A3E635] to-[#84CC16] text-[#0A1628]'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </span>
+                    <span
+                      className={`font-display text-[0.72rem] font-extrabold tracking-wide uppercase ${
+                        isDark
+                          ? 'text-[#A3E635]'
+                          : isBlue
+                          ? 'text-[#1D4ED8]'
+                          : 'text-[#15803D]'
+                      }`}
+                    >
+                      <FormattedText text={card.kicker} />
+                    </span>
                   </div>
+
+                  <h4
+                    className={`text-[1.25rem] font-extrabold mb-2 leading-snug ${
+                      isDark ? 'text-white' : 'text-[#0A1628]'
+                    }`}
+                  >
+                    <FormattedText text={card.title} />
+                  </h4>
+                  <p
+                    className={`text-[0.86rem] leading-relaxed mb-5 ${
+                      isDark ? 'text-[#CBD5E1]' : isBlue ? 'text-[#334155]' : 'text-[#475569]'
+                    }`}
+                  >
+                    <FormattedText text={card.description} />
+                  </p>
                 </div>
-              );
-            })}
-          </div>
+
+                <ul className="space-y-2 text-[0.81rem] font-semibold">
+                  {card.items.map((item) => (
+                    <li
+                      key={item}
+                      className={`px-3 py-2 rounded-lg border flex items-start gap-2 ${
+                        isDark
+                          ? 'bg-white/8 border-white/12 text-[#F1F5F9]'
+                          : isBlue
+                          ? 'bg-white border-[#BFDBFE] text-[#0A1628]'
+                          : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#0A1628]'
+                      }`}
+                    >
+                      <Check
+                        className={`w-3.5 h-3.5 shrink-0 mt-0.5 stroke-[2.75] ${
+                          isDark ? 'text-[#A3E635]' : 'text-[#2563EB]'
+                        }`}
+                      />
+                      <span>
+                        <FormattedText text={item} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
