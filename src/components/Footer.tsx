@@ -33,7 +33,11 @@ export default function Footer() {
             </div>
 
             <p className="text-[0.88rem] text-[#CBD5E1] leading-relaxed max-w-[520px] mb-5">
-              Pengembang sistem klinik terpadu: SIMKlinik RME Multi-Poli (Umum, Gigi, Spesialis, Psikologi, Gizi, Lab), user role management menyeluruh, multi-gudang dengan deteksi expired otomatis, kasir anti bocor, jasa medis &amp; keuangan real-time, pencatatan aset &amp; penyusutan otomatis, hingga Aplikasi Accounting berstandar ISAK 35 dan PSAK.
+              Pengembang sistem klinik terpadu: SIMKlinik RME Multi-Poli (Umum, Gigi, Spesialis, Psikologi, Gizi, Lab),{' '}
+              <em className="italic">user role management</em> menyeluruh, multi-gudang dengan deteksi{' '}
+              <em className="italic">expired</em> otomatis, kasir anti bocor, jasa medis &amp; keuangan{' '}
+              <em className="italic">real-time</em>, pencatatan aset &amp; penyusutan otomatis, hingga Aplikasi{' '}
+              <em className="italic">Accounting</em> berstandar ISAK 35 dan PSAK.
             </p>
 
             <div className="inline-flex items-start gap-2.5 rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-[0.82rem] text-[#F1F5F9]">
@@ -69,7 +73,8 @@ export default function Footer() {
               Kontak Langsung
             </h3>
             <p className="text-[0.85rem] text-[#94A3B8] leading-relaxed mb-4">
-              Diskusikan kebutuhan RME multi-poli, hak akses user, hingga accounting ISAK 35 / PSAK bersama tim kami.
+              Diskusikan kebutuhan RME multi-poli, hak akses <em className="italic">user</em>, hingga{' '}
+              <em className="italic">accounting</em> ISAK 35 / PSAK bersama tim kami.
             </p>
             <a
               href={WHATSAPP_URL}
@@ -85,9 +90,12 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[0.8rem] text-[#94A3B8]">
           <span>
-            &copy; 2026 PT Kollabora Karya Nusantara (Kollabora Dev). All rights reserved.
+            &copy; 2026 PT Kollabora Karya Nusantara (Kollabora Dev).{' '}
+            <em className="italic">All rights reserved.</em>
           </span>
-          <span>SIMKlinik RME &amp; Aplikasi Accounting ISAK 35 / PSAK</span>
+          <span>
+            SIMKlinik RME &amp; Aplikasi <em className="italic">Accounting</em> ISAK 35 / PSAK
+          </span>
         </div>
       </div>
     </footer>

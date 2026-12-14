@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function FaqSection() {
   const [openId, setOpenId] = useState<string>(FAQS[0]?.id ?? '');
@@ -16,7 +17,9 @@ export default function FaqSection() {
             Hal yang sering ditanyakan sebelum memulai proyek
           </h2>
           <p className="text-[0.98rem] text-[#475569] leading-[1.7]">
-            Informasi lengkap seputar layanan multi-poli RME Kolla Medica, pengaturan role pengguna, pilihan server klien maupun server cloud kami, kasir anti bocor, hingga standar akuntansi ISAK 35 dan PSAK.
+            Informasi lengkap seputar layanan multi-poli RME Kolla Medica, pengaturan{' '}
+            <em className="italic">role</em> pengguna, pilihan <em className="italic">server</em> klien maupun{' '}
+            <em className="italic">server cloud</em> kami, kasir anti bocor, hingga standar akuntansi ISAK 35 dan PSAK.
           </p>
         </div>
 
@@ -49,7 +52,7 @@ export default function FaqSection() {
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span className="font-display font-bold text-[1rem] text-[#0A1628] leading-snug">
-                      {item.question}
+                      <FormattedText text={item.question} />
                     </span>
                   </div>
                   <ChevronDown
@@ -60,7 +63,9 @@ export default function FaqSection() {
                 </button>
                 {isOpen && (
                   <div className="px-6 pb-5 pt-0 text-[0.92rem] text-[#334155] leading-relaxed border-t border-[#F1F5F9]">
-                    <p className="pt-3.5">{item.answer}</p>
+                    <p className="pt-3.5">
+                      <FormattedText text={item.answer} />
+                    </p>
                   </div>
                 )}
               </div>

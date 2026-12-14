@@ -19,6 +19,7 @@ import {
   USER_ROLES,
   WHATSAPP_URL,
 } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 const ADVANTAGE_ICONS = [
   FileCheck2,
@@ -40,13 +41,15 @@ export default function ComparisonSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="max-w-[740px]">
             <span className="inline-block text-xs font-bold tracking-wide text-[#2563EB] mb-2.5">
-              Keunggulan Utama Aplikasi Klinik &amp; Accounting
+              Keunggulan Utama Aplikasi Klinik &amp; <em className="italic">Accounting</em>
             </span>
             <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold text-[#0A1628] leading-[1.2] mb-3.5">
               Satu sistem RME multi-poli terpadu hingga akuntansi dan aset otomatis
             </h2>
             <p className="text-[1rem] text-[#334155] leading-[1.7]">
-              Dirancang menyeluruh untuk operasional klinik modern: mulai dari Rekam Medis Elektronik (RME) lintas poli, manajemen hak akses seluruh peran, multi-gudang dengan deteksi obat expired otomatis, kasir anti bocor, hingga accounting real-time.
+              Dirancang menyeluruh untuk operasional klinik modern: mulai dari Rekam Medis Elektronik (RME) lintas poli, manajemen hak akses seluruh peran, multi-gudang dengan deteksi obat{' '}
+              <em className="italic">expired</em> otomatis, kasir anti bocor, hingga{' '}
+              <em className="italic">accounting real-time</em>.
             </p>
           </div>
 
@@ -103,14 +106,15 @@ export default function ComparisonSection() {
                   <Users className="w-5 h-5" />
                 </span>
                 <span className="font-display text-[0.72rem] font-extrabold text-[#1D4ED8] tracking-wide uppercase">
-                  Role Management Fleksibel
+                  <em className="italic">Role Management</em> Fleksibel
                 </span>
               </div>
               <h3 className="text-[1.25rem] font-extrabold text-[#0A1628] mb-2 leading-snug">
-                Semua Peran User Bisa Diatur
+                Semua Peran <em className="italic">User</em> Bisa Diatur
               </h3>
               <p className="text-[0.86rem] text-[#334155] leading-relaxed mb-5">
-                Hak akses menu, tindakan, stok, hingga laporan keuangan dikontrol sesuai jabatan organisasi hingga level server:
+                Hak akses menu, tindakan, stok, hingga laporan keuangan dikontrol sesuai jabatan organisasi hingga level{' '}
+                <em className="italic">server</em>:
               </p>
             </div>
 
@@ -120,7 +124,7 @@ export default function ComparisonSection() {
                   key={role}
                   className="px-2.5 py-1.5 rounded-lg bg-white border border-[#BFDBFE] text-[#0A1628]"
                 >
-                  {role}
+                  <FormattedText text={role} />
                 </span>
               ))}
             </div>
@@ -134,11 +138,11 @@ export default function ComparisonSection() {
                   <Calculator className="w-5 h-5" />
                 </span>
                 <span className="font-display text-[0.72rem] font-extrabold text-[#15803D] tracking-wide uppercase">
-                  Anti Bocor &amp; Real-Time
+                  Anti Bocor &amp; <em className="italic">Real-Time</em>
                 </span>
               </div>
               <h3 className="text-[1.25rem] font-extrabold text-[#0A1628] mb-2 leading-snug">
-                Operasional, Gudang &amp; Accounting Menyatu
+                Operasional, Gudang &amp; <em className="italic">Accounting</em> Menyatu
               </h3>
               <p className="text-[0.86rem] text-[#475569] leading-relaxed mb-5">
                 Kontrol penuh atas pergerakan obat, kasir harian, jasa medis, dan pembukuan tanpa pekerjaan rekap ganda:
@@ -147,10 +151,10 @@ export default function ComparisonSection() {
 
             <ul className="space-y-2 text-[0.81rem] font-semibold text-[#1E293B]">
               {[
-                'Multi-Gudang & deteksi expired otomatis',
-                'Stock opname persediaan tanpa tutup layanan',
-                'Kasir anti bocor & tutup shift uang fisik',
-                'Keuangan & jasa medis dokter real-time',
+                'Multi-Gudang & deteksi *expired* otomatis',
+                '*Stock opname* persediaan tanpa tutup layanan',
+                'Kasir anti bocor & tutup *shift* uang fisik',
+                'Keuangan & jasa medis dokter *real-time*',
                 'Aset tercatat baik & penyusutan otomatis',
                 'Laporan fleksibel standar ISAK 35 & PSAK',
               ].map((item) => (
@@ -158,7 +162,7 @@ export default function ComparisonSection() {
                   key={item}
                   className="px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0A1628]"
                 >
-                  {item}
+                  <FormattedText text={item} />
                 </li>
               ))}
             </ul>
@@ -199,13 +203,13 @@ export default function ComparisonSection() {
                       </span>
                     </div>
                     <div className="text-[0.7rem] font-bold text-[#15803D] mb-1">
-                      {item.highlight}
+                      <FormattedText text={item.highlight} />
                     </div>
                     <strong className="block font-display text-[0.9rem] font-extrabold text-[#0A1628] leading-snug mb-1.5">
-                      {item.title}
+                      <FormattedText text={item.title} />
                     </strong>
                     <p className="text-[0.78rem] text-[#475569] leading-relaxed">
-                      {item.description}
+                      <FormattedText text={item.description} />
                     </p>
                   </div>
                 </div>

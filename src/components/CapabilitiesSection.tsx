@@ -1,4 +1,5 @@
 import { CAPABILITIES } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function CapabilitiesSection() {
   return (
@@ -26,10 +27,10 @@ export default function CapabilitiesSection() {
                 {cap.num}
               </span>
               <h3 className="text-[1.06rem] font-extrabold text-[#0A1628] mb-2 leading-snug">
-                {cap.title}
+                <FormattedText text={cap.title} />
               </h3>
               <p className="text-[0.87rem] text-[#475569] leading-relaxed">
-                {cap.description}
+                <FormattedText text={cap.description} />
               </p>
             </div>
           ))}

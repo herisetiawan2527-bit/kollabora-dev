@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Cpu, Layers, MessageCircle, RefreshCw } from 'lucide-react';
 import { SECTORS, SYSTEM_HIGHLIGHTS, WHATSAPP_URL } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function HeroSection() {
   const [selectedLayer, setSelectedLayer] = useState<'front' | 'finance'>('finance');
@@ -20,18 +21,25 @@ export default function HeroSection() {
           {/* Left Column */}
           <div>
             <p className="text-[0.82rem] font-bold text-[#2563EB] tracking-wide mb-4">
-              PT Kollabora Karya Nusantara · SIMKlinik RME &amp; Aplikasi Accounting Terintegrasi
+              PT Kollabora Karya Nusantara · SIMKlinik RME &amp; Aplikasi{' '}
+              <em className="italic">Accounting</em> Terintegrasi
             </p>
 
             <h1 className="text-[clamp(2.2rem,3.9vw,3.35rem)] font-extrabold leading-[1.13] text-[#0A1628] mb-5">
               Aplikasi klinik RME multi-poli hingga{' '}
-              <span className="hero-accent-underline">accounting real-time</span>
+              <span className="hero-accent-underline">
+                <em className="italic">accounting real-time</em>
+              </span>
             </h1>
 
             <p className="text-[1.03rem] text-[#334155] leading-[1.75] mb-7 max-w-[575px]">
               <strong className="font-semibold text-[#0A1628]">Kollabora Dev</strong> menghadirkan sistem klinik terpadu yang sudah mendukung{' '}
-              <strong className="font-semibold text-[#0A1628]">RME lengkap berbagai poli</strong>, pengaturan hak akses seluruh peran pegawai, multi-gudang deteksi expired otomatis, kasir anti bocor, hingga{' '}
-              <strong className="font-semibold text-[#0A1628]">accounting terintegrasi (ISAK 35 &amp; PSAK)</strong>.
+              <strong className="font-semibold text-[#0A1628]">RME lengkap berbagai poli</strong>, pengaturan hak akses seluruh peran pegawai, multi-gudang deteksi{' '}
+              <em className="italic">expired</em> otomatis, kasir anti bocor, hingga{' '}
+              <strong className="font-semibold text-[#0A1628]">
+                <em className="italic">accounting</em> terintegrasi (ISAK 35 &amp; PSAK)
+              </strong>
+              .
             </p>
 
             <div className="flex flex-wrap gap-3 mb-8">
@@ -57,13 +65,15 @@ export default function HeroSection() {
               {[
                 'Sudah RME & SatuSehat',
                 'Multi-Poli & Multi-Gudang',
-                'Kasir Anti Bocor & Real-Time',
+                'Kasir Anti Bocor & *Real-Time*',
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2">
                   <span className="w-5 h-5 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#2563EB] inline-flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                   </span>
-                  <span>{item}</span>
+                  <span>
+                    <FormattedText text={item} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -77,7 +87,7 @@ export default function HeroSection() {
                 <span>Ekosistem Kolla Medica · Kollabora Dev</span>
               </div>
               <span className="font-sans text-[0.74rem] font-semibold text-[#93C5FD]">
-                Server Klien / Cloud Kami
+                <em className="italic">Server</em> Klien / <em className="italic">Cloud</em> Kami
               </span>
             </div>
 
@@ -106,13 +116,17 @@ export default function HeroSection() {
                   </span>
                 </div>
                 <p className="text-[0.79rem] text-[#CBD5E1] leading-relaxed">
-                  Poli Umum, Gigi, Spesialis, Psikologi, Gizi, Lab, multi-gudang deteksi expired otomatis, cetak etiket, &amp; stok opname tanpa tutup.
+                  Poli Umum, Gigi, Spesialis, Psikologi, Gizi, Lab, multi-gudang deteksi{' '}
+                  <em className="italic">expired</em> otomatis, cetak etiket, &amp;{' '}
+                  <em className="italic">stock opname</em> tanpa tutup.
                 </p>
               </button>
 
               <div className="flex items-center justify-center gap-2 text-[0.75rem] text-[#A3E635] font-semibold py-0.5">
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Satu Akun Login (SSO) &amp; Role Management Menyeluruh</span>
+                <span>
+                  Satu Akun Login (SSO) &amp; <em className="italic">Role Management</em> Menyeluruh
+                </span>
               </div>
 
               <button
@@ -126,7 +140,7 @@ export default function HeroSection() {
               >
                 <div className="flex justify-between items-center gap-3 mb-1.5">
                   <strong className="font-display text-[0.93rem] text-white">
-                    02. Aplikasi Accounting &amp; Keuangan
+                    02. Aplikasi <em className="italic">Accounting</em> &amp; Keuangan
                   </strong>
                   <span
                     className={`font-display text-[0.69rem] font-bold px-2.5 py-0.5 rounded shrink-0 tabular-nums ${
@@ -135,11 +149,11 @@ export default function HeroSection() {
                         : 'bg-white/10 text-[#CBD5E1]'
                     }`}
                   >
-                    Real-Time · Anti Bocor
+                    <em className="italic">Real-Time</em> · Anti Bocor
                   </span>
                 </div>
                 <p className="text-[0.79rem] text-[#CBD5E1] leading-relaxed">
-                  Kasir anti bocor, keuangan &amp; jasa medis dokter real-time, aset &amp; penyusutan otomatis, serta laporan ISAK 35 &amp; PSAK.
+                  Kasir anti bocor, keuangan &amp; jasa medis dokter <em className="italic">real-time</em>, aset &amp; penyusutan otomatis, serta laporan ISAK 35 &amp; PSAK.
                 </p>
               </button>
             </div>
@@ -148,9 +162,18 @@ export default function HeroSection() {
             <div className="mt-4 px-3.5 py-2.5 rounded-lg bg-[#111D35] border border-[#1E293B] flex items-center gap-2.5 text-[0.75rem] text-[#CBD5E1]">
               <Cpu className="w-4 h-4 text-[#60A5FA] shrink-0" />
               <span>
-                {selectedLayer === 'front'
-                  ? 'RME Terintegrasi: Pengisian rekam medis lintas poli fleksibel di server klien sendiri maupun server cloud kami, alat lab masuk otomatis, & stok opname berjalan tanpa tutup.'
-                  : 'Accounting Real-Time: Kasir anti bocor, jasa medis dokter terhitung seketika, penyusutan aset otomatis, & siap laporan ISAK 35 atau PSAK.'}
+                {selectedLayer === 'front' ? (
+                  <>
+                    RME Terintegrasi: Pengisian rekam medis lintas poli fleksibel di{' '}
+                    <em className="italic">server</em> klien sendiri maupun{' '}
+                    <em className="italic">server cloud</em> kami, alat lab masuk otomatis, &amp;{' '}
+                    <em className="italic">stock opname</em> berjalan tanpa tutup.
+                  </>
+                ) : (
+                  <>
+                    <em className="italic">Accounting Real-Time</em>: Kasir anti bocor, jasa medis dokter terhitung seketika, penyusutan aset otomatis, &amp; siap laporan ISAK 35 atau PSAK.
+                  </>
+                )}
               </span>
             </div>
 
@@ -164,7 +187,7 @@ export default function HeroSection() {
                     {metric.val}
                   </div>
                   <div className="text-[0.66rem] text-[#94A3B8] mt-0.5 leading-tight">
-                    {metric.label}
+                    <FormattedText text={metric.label} />
                   </div>
                 </div>
               ))}
@@ -182,7 +205,9 @@ export default function HeroSection() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.84rem] font-semibold text-[#1E293B]">
             {SECTORS.map((sector, idx) => (
               <div key={sector} className="flex items-center gap-5">
-                <span>{sector}</span>
+                <span>
+                  <FormattedText text={sector} />
+                </span>
                 {idx < SECTORS.length - 1 && (
                   <span aria-hidden="true" className="hidden sm:inline text-[#CBD5E1]">
                     ·

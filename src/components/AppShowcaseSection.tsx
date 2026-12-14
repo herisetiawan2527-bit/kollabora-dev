@@ -15,9 +15,10 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { APP_SCREEN_TABS, AppScreenId, WHATSAPP_URL } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 const SIDEBAR_FINANCE_ITEMS = [
-  'Dashboard',
+  '*Dashboard*',
   'Buku Besar',
   'Biaya dan Penggajian',
   'Kas dan Bank',
@@ -34,14 +35,14 @@ const SIDEBAR_FINANCE_ITEMS = [
 ];
 
 const SIDEBAR_CLINIC_ITEMS = [
-  'Dashboard',
+  '*Dashboard*',
   'Pendaftaran & Antrian',
   'Kelola Rekam Medis',
   'Pemeriksaan Dokter',
-  'Laboratorium (Auto-Lab)',
+  'Laboratorium (*Auto-Lab*)',
   'Apotek & Etiket',
   'Multi-Gudang & FEFO',
-  'Stok Opname Batch',
+  '*Stock Opname Batch*',
   'SatuSehat Monitor',
 ];
 
@@ -64,13 +65,15 @@ export default function AppShowcaseSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
           <div className="max-w-[720px]">
             <span className="inline-block text-xs font-bold tracking-wide text-[#2563EB] mb-2.5">
-              Contoh Tampilan Aplikasi · Kolla Medica RME &amp; Accounting
+              Contoh Tampilan Aplikasi · Kolla Medica RME &amp; <em className="italic">Accounting</em>
             </span>
             <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold text-[#0A1628] leading-[1.2] mb-3.5">
-              Lihat langsung alur SIMKlinik RME dan Aplikasi Accounting
+              Lihat langsung alur SIMKlinik RME dan Aplikasi <em className="italic">Accounting</em>
             </h2>
             <p className="text-[1rem] text-[#334155] leading-[1.7]">
-              Antarmuka modern yang tersambung satu akun login (SSO) dengan role management lengkap, multi-poli, deteksi expired otomatis, hingga laporan akuntansi standar ISAK 35 dan PSAK umum.
+              Antarmuka modern yang tersambung satu akun login (SSO) dengan{' '}
+              <em className="italic">role management</em> lengkap, multi-poli, deteksi{' '}
+              <em className="italic">expired</em> otomatis, hingga laporan akuntansi standar ISAK 35 dan PSAK umum.
             </p>
           </div>
 
@@ -111,10 +114,16 @@ export default function AppShowcaseSection() {
                     isActive ? 'text-[#A3E635]' : 'text-[#2563EB]'
                   }`}
                 >
-                  {tab.appName}
+                  {tab.appName === 'Aplikasi Accounting' ? (
+                    <>
+                      Aplikasi <em className="italic">Accounting</em>
+                    </>
+                  ) : (
+                    tab.appName
+                  )}
                 </div>
                 <div className="font-display font-bold text-[0.82rem] leading-snug line-clamp-2">
-                  {tab.label}
+                  <FormattedText text={tab.label} />
                 </div>
               </button>
             );
@@ -132,7 +141,15 @@ export default function AppShowcaseSection() {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
               </div>
               <div className="text-[0.8rem] text-[#E2E8F0] font-semibold truncate">
-                Kolla Medica · {currentTab.appName} — {currentTab.label}
+                Kolla Medica ·{' '}
+                {isFinanceApp ? (
+                  <>
+                    Aplikasi <em className="italic">Accounting</em>
+                  </>
+                ) : (
+                  currentTab.appName
+                )}{' '}
+                — <FormattedText text={currentTab.label} />
               </div>
             </div>
             <div className="text-[0.72rem] font-sans font-semibold text-[#94A3B8] whitespace-nowrap">
@@ -149,7 +166,13 @@ export default function AppShowcaseSection() {
                   Kolla Medica
                 </div>
                 <div className="text-[0.72rem] text-[#93C5FD] mt-0.5">
-                  {currentTab.appName}
+                  {isFinanceApp ? (
+                    <>
+                      Aplikasi <em className="italic">Accounting</em>
+                    </>
+                  ) : (
+                    currentTab.appName
+                  )}
                 </div>
               </div>
               <ul className="space-y-1 text-[0.75rem]">
@@ -171,7 +194,7 @@ export default function AppShowcaseSection() {
                           : 'text-[#94A3B8]'
                       }`}
                     >
-                      {item}
+                      <FormattedText text={item} />
                     </li>
                   );
                 })}
@@ -184,9 +207,11 @@ export default function AppShowcaseSection() {
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E2E8F0]">
                 <div>
                   <h3 className="font-display font-extrabold text-[1.05rem] text-[#0A1628]">
-                    {currentTab.label}
+                    <FormattedText text={currentTab.label} />
                   </h3>
-                  <p className="text-[0.8rem] text-[#475569] mt-0.5">{currentTab.shortDesc}</p>
+                  <p className="text-[0.8rem] text-[#475569] mt-0.5">
+                    <FormattedText text={currentTab.shortDesc} />
+                  </p>
                 </div>
                 <span className="font-display text-[0.72rem] font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-md whitespace-nowrap">
                   Data Contoh (Ilustrasi)
@@ -248,7 +273,7 @@ export default function AppShowcaseSection() {
                           Pendapatan &amp; Beban per Unit Layanan (Contoh)
                         </strong>
                         <span className="text-[0.71rem] text-[#2563EB] font-display font-bold">
-                          ISAK 35 &amp; PSAK Ready
+                          ISAK 35 &amp; PSAK <em className="italic">Ready</em>
                         </span>
                       </div>
                       <div className="space-y-3 text-[0.78rem]">
@@ -256,7 +281,7 @@ export default function AppShowcaseSection() {
                           { unit: 'Poli Umum & Spesialis', share: '42%', amount: '62.265.000' },
                           { unit: 'Apotek & Multi-Gudang (FEFO)', share: '31%', amount: '45.957.500' },
                           { unit: 'Poli Gigi, Psikologi & Gizi', share: '16%', amount: '23.720.000' },
-                          { unit: 'Laboratorium (Auto-Alat)', share: '11%', amount: '16.307.500' },
+                          { unit: 'Laboratorium (Alat Otomatis)', share: '11%', amount: '16.307.500' },
                         ].map((row) => (
                           <div key={row.unit}>
                             <div className="flex justify-between font-semibold text-[#1E293B] mb-1">
@@ -328,7 +353,7 @@ export default function AppShowcaseSection() {
                       </div>
                     </div>
                     <div className="text-[0.75rem] font-semibold text-[#15803D] bg-[#ECFCCB] px-3 py-1 rounded-md">
-                      Tab Aktif: RME Resep &amp; Stok Apotek Real-Time
+                      Tab Aktif: RME Resep &amp; Stok Apotek <em className="italic">Real-Time</em>
                     </div>
                   </div>
 
@@ -337,7 +362,7 @@ export default function AppShowcaseSection() {
                     <div className="bg-white border border-[#E2E8F0] rounded-xl p-4 overflow-x-auto">
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <strong className="font-display text-[0.86rem] text-[#0A1628]">
-                          Daftar Obat Diresepkan (Alokasi Batch FEFO Otomatis)
+                          Daftar Obat Diresepkan (Alokasi <em className="italic">Batch</em> FEFO Otomatis)
                         </strong>
                         <span className="text-[0.72rem] text-[#2563EB] font-bold tabular-nums">
                           Stok Apotek Ibuprofen: 412 Tablet
@@ -349,7 +374,9 @@ export default function AppShowcaseSection() {
                             <th className="px-3 py-2 font-bold">Nama Obat</th>
                             <th className="px-3 py-2 font-bold">Jml</th>
                             <th className="px-3 py-2 font-bold">Aturan Pakai Baku</th>
-                            <th className="px-3 py-2 font-bold">Batch FEFO</th>
+                            <th className="px-3 py-2 font-bold">
+                              <em className="italic">Batch</em> FEFO
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0]">
@@ -396,7 +423,7 @@ export default function AppShowcaseSection() {
                     <div className="space-y-3">
                       <div className="bg-white border border-[#E2E8F0] rounded-xl p-4">
                         <div className="text-[0.74rem] font-bold text-[#2563EB] mb-1.5">
-                          Preview Aturan Pakai Baku di Etiket
+                          <em className="italic">Preview</em> Aturan Pakai Baku di Etiket
                         </div>
                         <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[0.78rem] text-[#0A1628]">
                           <div className="font-bold">Simvastatin 10 mg · 10 Tablet</div>
@@ -409,8 +436,10 @@ export default function AppShowcaseSection() {
                       <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-4 flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                         <div className="text-[0.76rem] text-[#78350F] leading-relaxed">
-                          <strong className="block font-bold">Deteksi &amp; Blokir Obat Expired Otomatis</strong>
-                          Antasida Doen (Batch ANT2508) otomatis diblokir dari pilihan resep karena melewati batas kedaluwarsa &amp; masuk daftar karantina.
+                          <strong className="block font-bold">
+                            Deteksi &amp; Blokir Obat <em className="italic">Expired</em> Otomatis
+                          </strong>
+                          Antasida Doen (<em className="italic">Batch</em> ANT2508) otomatis diblokir dari pilihan resep karena melewati batas kedaluwarsa &amp; masuk daftar karantina.
                         </div>
                       </div>
                     </div>
@@ -431,7 +460,8 @@ export default function AppShowcaseSection() {
                           Penyiapan Resep Multi-Gudang &amp; Cetak Etiket 3-Kolom
                         </div>
                         <div className="text-[0.76rem] text-[#475569]">
-                          Pasien: Dwi Setiawan (RM911597) · Gudang Apotek · Siap Cetak ke Printer Label Termal
+                          Pasien: Dwi Setiawan (RM911597) · Gudang Apotek · Siap Cetak ke{' '}
+                          <em className="italic">Printer</em> Label Termal
                         </div>
                       </div>
                     </div>
@@ -446,20 +476,20 @@ export default function AppShowcaseSection() {
                     {[
                       {
                         med: 'Ibuprofen 400 mg',
-                        qty: '10 Tablet · Batch IBU2610C',
-                        exp: 'Exp: Okt 2027',
+                        qty: '10 Tablet · *Batch* IBU2610C',
+                        exp: '*Exp*: Okt 2027',
                         rule: '3 x sehari 1 tablet\nSesudah makan',
                       },
                       {
                         med: 'Amoxicillin 500 mg',
-                        qty: '15 Kaplet · Batch AMX2610C',
-                        exp: 'Exp: Nov 2027',
+                        qty: '15 Kaplet · *Batch* AMX2610C',
+                        exp: '*Exp*: Nov 2027',
                         rule: '3 x sehari 1 kaplet\nHabiskan sesuai anjuran',
                       },
                       {
                         med: 'Simvastatin 10 mg',
-                        qty: '10 Tablet · Batch SIM2610C',
-                        exp: 'Exp: Jan 2028',
+                        qty: '10 Tablet · *Batch* SIM2610C',
+                        exp: '*Exp*: Jan 2028',
                         rule: '1 x sehari 1 tablet\nMalam sesudah makan',
                       },
                     ].map((etiket) => (
@@ -487,8 +517,12 @@ export default function AppShowcaseSection() {
                           </div>
                         </div>
                         <div className="flex justify-between items-center text-[0.68rem] font-semibold text-[#64748B] pt-2 border-t border-[#E2E8F0] tabular-nums">
-                          <span>{etiket.qty}</span>
-                          <span>{etiket.exp}</span>
+                          <span>
+                            <FormattedText text={etiket.qty} />
+                          </span>
+                          <span>
+                            <FormattedText text={etiket.exp} />
+                          </span>
                         </div>
                       </div>
                     ))}
@@ -549,7 +583,7 @@ export default function AppShowcaseSection() {
                             <span className="font-semibold tabular-nums">20.000</span>
                           </div>
                           <div className="flex justify-between py-1.5">
-                            <span>Resep Obat Apotek (3 item FEFO)</span>
+                            <span>Resep Obat Apotek (3 *item* FEFO)</span>
                             <span className="font-semibold tabular-nums">70.000</span>
                           </div>
                           <div className="flex justify-between pt-2.5 font-display font-extrabold text-[0.92rem] text-[#0A1628]">
@@ -561,7 +595,7 @@ export default function AppShowcaseSection() {
 
                       <div className="bg-white border border-[#E2E8F0] rounded-xl p-4">
                         <strong className="block font-display text-[0.84rem] mb-3">
-                          Split Pembayaran Multi-Metode
+                          <em className="italic">Split Payment</em> Multi-Metode
                         </strong>
                         <div className="space-y-2.5 text-[0.78rem]">
                           <div className="flex justify-between items-center p-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE]">
@@ -601,20 +635,22 @@ export default function AppShowcaseSection() {
                         <tbody className="divide-y divide-[#E2E8F0] tabular-nums">
                           {[
                             ['1-1301', 'Piutang Penjamin', '75.000', '-'],
-                            ['1-1101', 'Kas Kasir (Shift Pagi)', '75.000', '-'],
+                            ['1-1101', 'Kas Kasir (*Shift* Pagi)', '75.000', '-'],
                             ['4-1101', 'Pendapatan Jasa Pelayanan', '-', '60.000'],
                             ['4-1401', 'Pendapatan Laboratorium', '-', '20.000'],
                             ['4-1201', 'Pendapatan Penjualan Obat', '-', '70.000'],
                             ['5-1101', 'HPP Obat (Otomatis FEFO)', '44.000', '-'],
                             ['1-1401', 'Persediaan Obat Apotek', '-', '44.000'],
-                            ['6-1101', 'Beban Jasa Medis Dokter Real-Time', '30.000', '-'],
+                            ['6-1101', 'Beban Jasa Medis Dokter *Real-Time*', '30.000', '-'],
                             ['2-1201', 'Utang Jasa Medis Dokter/Perawat', '-', '30.000'],
                           ].map(([code, name, dr, cr]) => (
                             <tr key={code}>
                               <td className="px-3 py-2 font-bold text-[#2563EB] tabular-nums">
                                 {code}
                               </td>
-                              <td className="px-3 py-2 text-[#0A1628]">{name}</td>
+                              <td className="px-3 py-2 text-[#0A1628]">
+                                <FormattedText text={name} />
+                              </td>
                               <td className="px-3 py-2 text-right font-medium">{dr}</td>
                               <td className="px-3 py-2 text-right font-medium">{cr}</td>
                             </tr>
@@ -640,7 +676,7 @@ export default function AppShowcaseSection() {
                     {[
                       { poli: 'Poli Umum & Spesialis', code: 'U1-012', doc: 'dr. Andi / Sp.PD' },
                       { poli: 'Poli Gigi, Psikologi & Gizi', code: 'G1-004', doc: 'drg. Laras / Psikolog / Gizi' },
-                      { poli: 'Laboratorium (Auto-Alat)', code: 'L-009', doc: 'Hasil Terhubung RME' },
+                      { poli: 'Laboratorium (Alat Otomatis)', code: 'L-009', doc: 'Hasil Terhubung RME' },
                     ].map((q) => (
                       <div
                         key={q.poli}
@@ -675,14 +711,17 @@ export default function AppShowcaseSection() {
                         </div>
                         <div className="flex items-center gap-1.5 text-[#15803D] font-semibold">
                           <Check className="w-3.5 h-3.5" />
-                          <span>Seluruh riwayat kunjungan &amp; resep digabung utuh + tercatat di Audit Log</span>
+                          <span>
+                            Seluruh riwayat kunjungan &amp; resep digabung utuh + tercatat di{' '}
+                            <em className="italic">Audit Log</em>
+                          </span>
                         </div>
                       </div>
                     </div>
 
                     <div className="bg-white border border-[#E2E8F0] rounded-xl p-4">
                       <strong className="block font-display text-[0.84rem] mb-3">
-                        Alur Status Kunjungan 5 Tahap &amp; Opname Batch
+                        Alur Status Kunjungan 5 Tahap &amp; <em className="italic">Stock Opname Batch</em>
                       </strong>
                       <div className="flex flex-wrap items-center gap-1.5 text-[0.73rem] font-semibold mb-3">
                         {['1. Daftar', '2. Awal', '3. Dokter', '4. Apotek', '5. Kasir'].map(
@@ -703,7 +742,8 @@ export default function AppShowcaseSection() {
                       <div className="text-[0.76rem] text-[#475569] flex items-center gap-2">
                         <ClipboardList className="w-4 h-4 text-[#2563EB] shrink-0" />
                         <span>
-                          Stok Opname aktif <strong className="text-[#0A1628] tabular-nums">OP/2026/11/001</strong> — berjalan tanpa menutup pelayanan.
+                          <em className="italic">Stock Opname</em> aktif{' '}
+                          <strong className="text-[#0A1628] tabular-nums">OP/2026/11/001</strong> — berjalan tanpa menutup pelayanan.
                         </span>
                       </div>
                     </div>
@@ -718,7 +758,7 @@ export default function AppShowcaseSection() {
                   <div className="bg-white border border-[#E2E8F0] rounded-xl p-4">
                     <div className="flex items-center justify-between mb-3">
                       <strong className="font-display text-[0.86rem] text-[#0A1628]">
-                        Tutup Shift Kasir (Shift Pagi · 07.00–14.00)
+                        Tutup <em className="italic">Shift</em> Kasir (<em className="italic">Shift</em> Pagi · 07.00–14.00)
                       </strong>
                       <span className="text-[0.72rem] text-[#2563EB] font-bold tabular-nums">
                         42 Transaksi
@@ -845,13 +885,13 @@ export default function AppShowcaseSection() {
             },
             {
               icon: FileSpreadsheet,
-              title: '15 Modul Accounting & Aset Otomatis',
-              desc: 'Kasir anti bocor, jasa medis dokter real-time, pencatatan & penyusutan aset otomatis, serta laporan ISAK 35 & PSAK.',
+              title: '15 Modul *Accounting* & Aset Otomatis',
+              desc: 'Kasir anti bocor, jasa medis dokter *real-time*, pencatatan & penyusutan aset otomatis, serta laporan ISAK 35 & PSAK.',
             },
             {
               icon: ShieldCheck,
-              title: 'Role Management & Server Fleksibel',
-              desc: 'Hak akses lengkap dari Admin, Dokter, Nakes, Apoteker, Gudang hingga Manajemen; bisa di server klien sendiri atau cloud kami.',
+              title: '*Role Management* & *Server* Fleksibel',
+              desc: 'Hak akses lengkap dari Admin, Dokter, Nakes, Apoteker, Gudang hingga Manajemen; bisa di *server* klien sendiri atau *cloud* kami.',
             },
           ].map((note) => {
             const Icon = note.icon;
@@ -865,10 +905,10 @@ export default function AppShowcaseSection() {
                 </div>
                 <div>
                   <strong className="block font-display text-[#0A1628] text-[0.9rem]">
-                    {note.title}
+                    <FormattedText text={note.title} />
                   </strong>
                   <p className="text-[#475569] text-[0.8rem] leading-relaxed mt-0.5">
-                    {note.desc}
+                    <FormattedText text={note.desc} />
                   </p>
                 </div>
               </div>

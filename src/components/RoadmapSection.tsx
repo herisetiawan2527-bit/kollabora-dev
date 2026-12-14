@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { SPRINTS, WHATSAPP_URL } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function RoadmapSection() {
   return (
@@ -13,7 +14,7 @@ export default function RoadmapSection() {
             Tahapan Implementasi Terstruktur
           </span>
           <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold text-white leading-[1.2] mb-3.5">
-            Dari penataan role hingga go-live dalam 12 minggu terukur
+            Dari penataan <em className="italic">role</em> hingga <em className="italic">go-live</em> dalam 12 minggu terukur
           </h2>
           <p className="text-[1rem] text-[#CBD5E1] leading-[1.7]">
             Proses penerapan dirancang bertahap agar seluruh unit layanan—dari pendaftaran, poli, laboratorium, gudang, apotek, kasir, hingga tim akuntansi—dapat beradaptasi dengan lancar tanpa mengganggu pelayanan pasien.
@@ -36,10 +37,10 @@ export default function RoadmapSection() {
                   </span>
                 </div>
                 <h3 className="text-[1.06rem] font-extrabold text-white mb-2.5 leading-snug">
-                  {sprint.title}
+                  <FormattedText text={sprint.title} />
                 </h3>
                 <p className="text-[0.85rem] text-[#CBD5E1] leading-relaxed">
-                  {sprint.description}
+                  <FormattedText text={sprint.description} />
                 </p>
               </div>
             </div>
@@ -52,7 +53,7 @@ export default function RoadmapSection() {
               Siap menjadwalkan demo aplikasi dan konsultasi alur klinik Anda?
             </strong>
             <p className="text-[0.87rem] text-[#CBD5E1]">
-              Diskusikan kebutuhan poli, skema user role management, hingga penyesuaian standar laporan keuangan ISAK 35 atau PSAK bersama tim kami.
+              Diskusikan kebutuhan poli, skema <em className="italic">user role management</em>, hingga penyesuaian standar laporan keuangan ISAK 35 atau PSAK bersama tim kami.
             </p>
           </div>
           <a

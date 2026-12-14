@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, MessageCircle, PhoneCall } from 'lucide-react';
 import { WHATSAPP_URL } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function ConsultationSection() {
   return (
@@ -14,19 +15,22 @@ export default function ConsultationSection() {
               Siap membawa operasional klinik &amp; keuangan Anda lebih terkendali?
             </h2>
             <p className="text-[0.98rem] text-[#CBD5E1] leading-[1.7] mb-6 max-w-[580px]">
-              Hubungi tim PT Kollabora Karya Nusantara untuk demo langsung SIMKlinik RME Multi-Poli dan Aplikasi Accounting terintegrasi (ISAK 35 &amp; PSAK) sesuai struktur klinik Anda.
+              Hubungi tim PT Kollabora Karya Nusantara untuk demo langsung SIMKlinik RME Multi-Poli dan Aplikasi{' '}
+              <em className="italic">Accounting</em> terintegrasi (ISAK 35 &amp; PSAK) sesuai struktur klinik Anda.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[0.86rem] text-[#E2E8F0]">
               {[
                 'Demo RME Lintas Poli & SatuSehat',
-                'Simulasi 11+ User Role Management',
+                'Simulasi 11+ *User Role Management*',
                 'Uji Coba Multi-Gudang & Kasir Anti Bocor',
                 'Contoh Laporan Keuangan ISAK 35 & PSAK',
               ].map((point) => (
                 <div key={point} className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0" />
-                  <span>{point}</span>
+                  <span>
+                    <FormattedText text={point} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -59,7 +63,7 @@ export default function ConsultationSection() {
                     Cakupan Solusi
                   </span>
                   <span className="text-[0.85rem] font-semibold text-[#1E293B]">
-                    SIMKlinik RME Multi-Poli &amp; Accounting (ISAK 35 / PSAK)
+                    SIMKlinik RME Multi-Poli &amp; <em className="italic">Accounting</em> (ISAK 35 / PSAK)
                   </span>
                 </div>
               </div>

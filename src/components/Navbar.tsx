@@ -37,7 +37,7 @@ export default function Navbar() {
         <span className="font-display font-bold text-[#A3E635] mr-1.5">
           PT Kollabora Karya Nusantara ·
         </span>
-        Sistem Klinik RME Multi-Poli &amp; Accounting Terintegrasi (ISAK 35 &amp; PSAK) dalam satu platform.
+        Sistem Klinik RME Multi-Poli &amp; <em className="italic">Accounting</em> Terintegrasi (ISAK 35 &amp; PSAK) dalam satu platform.
         <a
           href={WHATSAPP_URL}
           target="_blank"

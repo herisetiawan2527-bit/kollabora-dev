@@ -1,5 +1,6 @@
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { PACKAGES, WHATSAPP_URL } from '../data/kollaboraData';
+import FormattedText from './FormattedText';
 
 export default function PricingSection() {
   return (
@@ -13,7 +14,8 @@ export default function PricingSection() {
             Pilih cakupan sistem sesuai kebutuhan klinik atau instansi Anda
           </h2>
           <p className="text-[1rem] text-[#334155] leading-[1.7]">
-            Setiap paket dirancang untuk kemudahan penerapan RME multi-poli, tata kelola gudang dan kasir anti bocor, hingga accounting terintegrasi dengan pendampingan langsung tim teknis kami.
+            Setiap paket dirancang untuk kemudahan penerapan RME multi-poli, tata kelola gudang dan kasir anti bocor, hingga{' '}
+            <em className="italic">accounting</em> terintegrasi dengan pendampingan langsung tim teknis kami.
           </p>
         </div>
 
@@ -46,14 +48,14 @@ export default function PricingSection() {
                     pkg.featured ? 'text-white' : 'text-[#0A1628]'
                   }`}
                 >
-                  {pkg.name}
+                  <FormattedText text={pkg.name} />
                 </h3>
                 <p
                   className={`text-[0.87rem] leading-relaxed mb-4 ${
                     pkg.featured ? 'text-[#CBD5E1]' : 'text-[#475569]'
                   }`}
                 >
-                  {pkg.subtitle}
+                  <FormattedText text={pkg.subtitle} />
                 </p>
 
                 <div
@@ -63,7 +65,7 @@ export default function PricingSection() {
                       : 'bg-white text-[#1E293B] border border-[#E2E8F0]'
                   }`}
                 >
-                  {pkg.term}
+                  <FormattedText text={pkg.term} />
                 </div>
 
                 <ul className="space-y-2.5 mb-7">
@@ -79,7 +81,9 @@ export default function PricingSection() {
                           pkg.featured ? 'text-[#A3E635]' : 'text-[#2563EB]'
                         }`}
                       />
-                      <span>{feat}</span>
+                      <span>
+                        <FormattedText text={feat} />
+                      </span>
                     </li>
                   ))}
                 </ul>
